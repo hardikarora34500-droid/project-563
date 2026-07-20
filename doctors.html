@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Doctor Management</title>
+
+
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Arial,sans-serif;
+}
+
+
+body{
+
+    background:#eef6ff;
+
+    min-height:100vh;
+
+    padding:30px;
+
+}
+
+
+
+
+.container{
+
+    max-width:1000px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+}
+
+
+
+
+h1{
+
+    text-align:center;
+
+    color:#0d6efd;
+
+    margin-bottom:30px;
+
+    font-size:38px;
+
+}
+
+
+
+.form-card{
+
+    background:#f8fbff;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    border-left:6px solid #0d6efd;
+
+}
+
+
+
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:15px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+
+}
+
+
+
+
+input:focus{
+
+    outline:none;
+
+    border-color:#0d6efd;
+
+    box-shadow:0 0 8px rgba(13,110,253,.3);
+
+}
+
+
+
+
+button{
+
+    background:#198754;
+
+    color:white;
+
+    border:none;
+
+    padding:13px 25px;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+
+
+
+button:hover{
+
+    background:#146c43;
+
+}
+
+
+
+
+h2{
+
+    margin-top:35px;
+
+    color:#333;
+
+}
+
+
+
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+    overflow:hidden;
+
+    border-radius:12px;
+
+}
+
+
+
+
+th{
+
+    background:#0d6efd;
+
+    color:white;
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+
+
+td{
+
+    padding:14px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+
+tr:hover{
+
+    background:#f1f7ff;
+
+}
+
+
+
+
+.delete{
+
+    background:#dc3545;
+
+    color:white;
+
+    padding:8px 15px;
+
+    border-radius:7px;
+
+    text-decoration:none;
+
+}
+
+
+
+.delete:hover{
+
+    background:#a71d2a;
+
+}
+
+
+
+
+.back{
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    background:#0d6efd;
+
+    color:white;
+
+    padding:12px 25px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+}
+
+
+
+.back:hover{
+
+    background:#084298;
+
+}
+
+
+
+
+.icon{
+
+    font-size:40px;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+🩺 Doctor Management
+</h1>
+
+
+
+<div class="form-card">
+
+
+<form method="POST">
+
+
+<input 
+type="text"
+name="name"
+placeholder="Doctor Name"
+required>
+
+
+
+<input
+type="text"
+name="specialization"
+placeholder="Specialization"
+required>
+
+
+
+<button type="submit">
+
+➕ Add Doctor
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+<h2>
+
+👨‍⚕️ Doctor List
+
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Specialization</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+
+{% for d in doctors %}
+
+
+<tr>
+
+
+<td>
+{{d.id}}
+</td>
+
+
+<td>
+{{d.name}}
+</td>
+
+
+<td>
+{{d.specialization}}
+</td>
+
+
+
+<td>
+
+
+<a class="delete"
+href="/delete_doctor/{{d.id}}">
+
+Delete
+
+</a>
+
+
+</td>
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+
+
+<a class="back" href="/dashboard">
+
+⬅ Back Dashboard
+
+</a>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>

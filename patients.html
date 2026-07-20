@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Patient Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+
+body{
+
+    background:#eef5ff;
+
+    min-height:100vh;
+
+    padding:30px;
+
+}
+
+
+
+/* Main Box */
+
+.container{
+
+    max-width:900px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+}
+
+
+
+h1{
+
+    text-align:center;
+
+    color:#1565c0;
+
+    margin-bottom:25px;
+
+}
+
+
+
+h2{
+
+    color:#1565c0;
+
+    margin:20px 0;
+
+}
+
+
+
+/* Form */
+
+
+.form-box{
+
+    background:#f5f9ff;
+
+    padding:25px;
+
+    border-radius:15px;
+
+}
+
+
+
+label{
+
+    display:block;
+
+    margin-top:15px;
+
+    font-weight:bold;
+
+    color:#333;
+
+}
+
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+
+
+input:focus{
+
+    border-color:#1565c0;
+
+    outline:none;
+
+}
+
+
+
+button{
+
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#1565c0;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+    background:#0d47a1;
+
+}
+
+
+
+/* Table */
+
+
+table{
+
+    width:100%;
+
+    margin-top:20px;
+
+    border-collapse:collapse;
+
+}
+
+
+
+th{
+
+    background:#1565c0;
+
+    color:white;
+
+    padding:14px;
+
+}
+
+
+
+td{
+
+    padding:12px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+
+tr:hover{
+
+    background:#f1f8ff;
+
+}
+
+
+
+
+.delete{
+
+    background:#e53935;
+
+    padding:8px 15px;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:6px;
+
+}
+
+
+
+.delete:hover{
+
+    background:#b71c1c;
+
+}
+
+
+
+
+.back{
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    background:#43a047;
+
+    color:white;
+
+    padding:12px 20px;
+
+    text-decoration:none;
+
+    border-radius:8px;
+
+}
+
+
+.back:hover{
+
+    background:#2e7d32;
+
+}
+
+
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+🏥 Patient Management
+</h1>
+
+
+
+<div class="form-box">
+
+
+<form method="POST">
+
+
+<label>
+Patient Name
+</label>
+
+<input 
+type="text"
+name="name"
+placeholder="Enter patient name"
+required>
+
+
+
+
+<label>
+Age
+</label>
+
+
+<input
+type="text"
+name="age"
+placeholder="Enter age"
+required>
+
+
+
+
+<label>
+Disease
+</label>
+
+
+<input
+type="text"
+name="disease"
+placeholder="Enter disease"
+required>
+
+
+
+<button type="submit">
+➕ Add Patient
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+<h2>
+Patient List
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Age</th>
+
+<th>Disease</th>
+
+<th>Action</th>
+
+</tr>
+
+
+
+{% for p in patients %}
+
+<tr>
+
+
+<td>
+{{p.id}}
+</td>
+
+
+<td>
+{{p.name}}
+</td>
+
+
+<td>
+{{p.age}}
+</td>
+
+
+<td>
+{{p.disease}}
+</td>
+
+
+
+<td>
+
+<a class="delete"
+href="/delete_patient/{{p.id}}">
+Delete
+</a>
+
+</td>
+
+
+
+</tr>
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+
+
+
+<a class="back" href="/dashboard">
+
+⬅ Back to Dashboard
+
+</a>
+
+
+
+</div>
+
+
+</body>
+
+</html>
